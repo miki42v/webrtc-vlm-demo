@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WebRTC VLM Demo</title>
+    <style>
+        body { 
+            font-family: sans-serif; 
+            background: #222; 
+            color: #fff; 
+            text-align: center; 
+        }
+        /* This container is used to position the canvas over the video */
+        #video-container {
+            position: relative;
+            display: inline-block;
+            border: 1px solid #444;
+        }
+        video { 
+            display: block; /* Removes extra space below the video */
+            max-width: 100%;
+        }
+        /* This positions the canvas directly on top of the video */
+        #overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        #qr-code { 
+            background: white; 
+            padding: 10px; 
+            display: inline-block; 
+            margin-top: 20px; 
+        }
+    </style>
+</head>
+<body>
+    <h1>Real-time Object Detection</h1>
+
+    <div id="video-container">
+        <video id="video" autoplay playsinline></video>
+        <canvas id="overlay"></canvas>
+    </div>
+
+    <div id="qr-code"></div>
+    <p>Scan this QR code with your phone to connect.</p>
+
+    <div style="margin-top: 20px;">
+        <button id="start-bench">Start 30s Benchmark</button>
+        <button id="stop-bench" disabled>Stop Benchmark</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web/dist/ort.min.js"></script>
+    <script src="qrcode.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

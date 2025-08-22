@@ -1,0 +1,15 @@
+services:
+  webrtc-demo:
+    # Build the Docker image from the Dockerfile in the current directory (.)
+    build: .
+    # Name the container for easier identification
+    container_name: webrtc-vlm-demo
+    # Map ports from your computer (host) to the container
+    # Format is "HOST:CONTAINER"
+    ports:
+      - "3000:3000" # For the frontend web server
+      - "8081:8081" # For the Python signaling server
+    # Mount the current project directory on your computer into the /app directory in the container
+    # This allows you to edit code locally and see changes instantly inside the container without rebuilding
+    volumes:
+      - .:/app
